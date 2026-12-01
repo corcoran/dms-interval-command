@@ -4,6 +4,7 @@ import Quickshell.Io
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -159,7 +160,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: root.iconName
                 size: root.iconSize
                 color: root.useAccentColor ? Theme.primary : Theme.surfaceText
@@ -181,7 +182,7 @@ PluginComponent {
         Column {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: root.iconName
                 size: root.iconSize
                 color: root.useAccentColor ? Theme.primary : Theme.surfaceText
