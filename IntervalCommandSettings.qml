@@ -3,6 +3,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "icons.js" as Icons
 
 PluginSettings {
@@ -175,7 +176,7 @@ PluginSettings {
 
     Item { width: 1; height: Appearance.spacing.small; visible: root.variants.length === 0 }
 
-    DankButton {
+    DButton {
         visible: root.variants.length === 0
         text: "Add Widget"
         iconName: "add"
@@ -233,7 +234,7 @@ PluginSettings {
                         anchors.margins: Theme.spacingM
                         spacing: Theme.spacingM
 
-                        DankIcon {
+                        DIcon {
                             id: rowIcon
                             name: widgetRow.model.icon || "info"
                             size: Theme.iconSizeSmall
@@ -251,7 +252,7 @@ PluginSettings {
                                 - deleteBtn.width - rowContent.spacing * 2)
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             id: deleteBtn
                             iconName: "delete"
                             iconColor: Theme.error
@@ -280,7 +281,7 @@ PluginSettings {
 
         Item { width: 1; height: Appearance.spacing.small }
 
-        DankButton {
+        DButton {
             text: "Add Another Widget"
             iconName: "add"
             buttonHeight: 28
@@ -312,7 +313,7 @@ PluginSettings {
                 color: Theme.surfaceText
             }
 
-            DankTextField {
+            DTextField {
                 id: nameField
                 width: parent.width
                 text: root.selectedVariant?.name ?? ""
@@ -340,7 +341,7 @@ PluginSettings {
                 width: parent.width
             }
 
-            DankTextField {
+            DTextField {
                 id: commandField
                 width: parent.width
                 text: root.selectedVariant?.command ?? ""
@@ -357,7 +358,7 @@ PluginSettings {
             id: iconDropdownLoader
             width: parent.width
             active: true
-            sourceComponent: DankDropdown {
+            sourceComponent: DDropdown {
                 id: iconDropdown
                 text: "Icon"
                 description: "Material Design icon name"
@@ -378,7 +379,7 @@ PluginSettings {
             }
         }
 
-        // Fallback for DMS versions without DankDropdown.resetSearch()
+        // Fallback for DMS versions without DDropdown.resetSearch()
         Timer {
             id: iconReloadTimer
             interval: 100
@@ -387,7 +388,7 @@ PluginSettings {
                 iconDropdownLoader.active = true;
             }
         }
-        DankToggle {
+        DToggle {
             id: accentToggle
             width: parent.width
             text: "Use Accent Color for Icon"
@@ -399,7 +400,7 @@ PluginSettings {
             }
         }
 
-        DankToggle {
+        DToggle {
             id: tabularToggle
             width: parent.width
             text: "Use Tabular Numbers"
@@ -429,7 +430,7 @@ PluginSettings {
                 width: parent.width
             }
 
-            DankSlider {
+            DSlider {
                 id: refreshSlider
                 width: parent.width
                 value: root.selectedVariant?.refreshInterval ?? 10
@@ -459,7 +460,7 @@ PluginSettings {
                 width: parent.width
             }
 
-            DankTextField {
+            DTextField {
                 id: clickCommandField
                 width: parent.width
                 text: root.selectedVariant?.clickCommand ?? ""
@@ -469,7 +470,7 @@ PluginSettings {
             }
         }
 
-        DankToggle {
+        DToggle {
             id: popoutToggle
             width: parent.width
             text: "Show Click Output in Popout"
@@ -500,7 +501,7 @@ PluginSettings {
                 width: parent.width
             }
 
-            DankSlider {
+            DSlider {
                 id: popoutRefreshSlider
                 width: parent.width
                 value: root.selectedVariant?.popoutRefreshInterval ?? 5
@@ -523,7 +524,7 @@ PluginSettings {
                 color: Theme.surfaceText
             }
 
-            DankSlider {
+            DSlider {
                 id: popoutWidthSlider
                 width: parent.width
                 value: root.selectedVariant?.popoutWidth ?? 600
@@ -546,7 +547,7 @@ PluginSettings {
                 color: Theme.surfaceText
             }
 
-            DankSlider {
+            DSlider {
                 id: popoutHeightSlider
                 width: parent.width
                 value: root.selectedVariant?.popoutHeight ?? 450

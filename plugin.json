@@ -3,6 +3,7 @@
   "name": "Interval Command",
   "description": "Run a command on a custom interval and display its output in the bar. Supports multiple instances with different commands.",
   "version": "0.10.1",
+  "requires_dms": ">=2.0.0",
   "author": "corcoran",
   "type": "widget",
   "icon": "terminal",
