@@ -217,15 +217,13 @@ PluginComponent {
                 popoutTimer.running = false;
             }
 
-            Flickable {
+            DFlickable {
                 id: popoutFlickable
                 width: parent.width
                 height: Math.min(popoutTextItem.implicitHeight, root.popoutHeight)
                 contentWidth: width
                 contentHeight: popoutTextItem.implicitHeight
                 clip: true
-                flickableDirection: Flickable.VerticalFlick
-                boundsBehavior: Flickable.StopAtBounds
 
                 StyledText {
                     id: popoutTextItem

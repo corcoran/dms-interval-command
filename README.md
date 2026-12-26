@@ -10,7 +10,7 @@ Interval Command needs DMS 2.0.0 or newer.
 
 ```sh
 # Clone into your DMS plugins directory
-git clone https://github.com/corcoran/dms-interval-command ~/.config/DankMaterialShell/plugins/intervalCommand
+git clone https://github.com/corcoran/dms-interval-command ~/.config/dms/plugins/intervalCommand
 
 # Reload
 dms ipc call plugins reload intervalCommand
@@ -19,7 +19,7 @@ dms ipc call plugins reload intervalCommand
 Or symlink during development:
 
 ```sh
-ln -sf ~/path/to/dms-interval-command ~/.config/DankMaterialShell/plugins/intervalCommand
+ln -sf ~/path/to/dms-interval-command ~/.config/dms/plugins/intervalCommand
 ```
 
 ## Settings
@@ -48,7 +48,7 @@ Bar display shows the first line of command output, truncated to 50 characters. 
 
 **Uptime** (using the included helper script):
 
-- Command: `~/.config/DankMaterialShell/plugins/intervalCommand/uptime-compact.sh`
+- Command: `~/.config/dms/plugins/intervalCommand/uptime-compact.sh`
 - Icon: `schedule`
 
 **Memory usage:**
@@ -81,7 +81,7 @@ Bar display shows the first line of command output, truncated to 50 characters. 
 
 ![Click command popout](screenshots/screenshot.png)
 
-- Command: `~/.config/DankMaterialShell/plugins/intervalCommand/uptime-compact.sh`
+- Command: `~/.config/dms/plugins/intervalCommand/uptime-compact.sh`
 - Icon: `schedule`
 - Click Command: `uprecords -s`
 - Popout Enabled: checked

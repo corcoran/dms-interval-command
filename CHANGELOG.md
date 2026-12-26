@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1
+
+- The README and the settings hint use the DMS 2.x plugin folder, `~/.config/dms/plugins/`.
+- The popout scrolls like other DMS popouts and shows a scroll bar for long output.
+- Settings buttons and the icon dropdown use theme sizes.
+
 ## 0.11.0
 
 - This version needs Dux Modular Shell (DMS, formerly DankMaterialShell) 2.0.0 or newer. If you use an older version, stay on 0.10.1.

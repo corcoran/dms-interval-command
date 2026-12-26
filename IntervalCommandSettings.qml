@@ -195,7 +195,7 @@ PluginSettings {
         visible: root.variants.length === 0
         text: "Add Widget"
         iconName: "add"
-        buttonHeight: 28
+        buttonHeight: Theme.buttonHeightXXS
         horizontalPadding: Theme.spacingS
         iconSize: Theme.iconSizeSmall
         onClicked: {
@@ -299,7 +299,7 @@ PluginSettings {
         DButton {
             text: "Add Another Widget"
             iconName: "add"
-            buttonHeight: 28
+            buttonHeight: Theme.buttonHeightXXS
             horizontalPadding: Theme.spacingS
             iconSize: Theme.iconSizeSmall
             onClicked: {
@@ -349,7 +349,7 @@ PluginSettings {
             }
 
             StyledText {
-                text: "Shell command to run (e.g. ~/.config/DankMaterialShell/plugins/intervalCommand/uptime-compact.sh)"
+                text: "Shell command to run (e.g. ~/.config/dms/plugins/intervalCommand/uptime-compact.sh)"
                 font.pixelSize: Appearance.fontSize.small
                 color: Theme.surfaceVariantText
                 wrapMode: Text.WordWrap
@@ -378,7 +378,7 @@ PluginSettings {
                 text: "Icon"
                 description: "Material Design icon name"
                 enableFuzzySearch: true
-                dropdownWidth: 280
+                dropdownWidth: Theme.smallBreakpoint / 2
                 options: root.iconNames
                 optionIcons: root.iconNames
                 currentValue: root.selectedVariant?.icon ?? "info"
