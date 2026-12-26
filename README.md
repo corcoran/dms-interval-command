@@ -6,6 +6,8 @@ Run any shell command and show the result in your bar with a [Material Design ic
 
 ## Install
 
+Interval Command needs DankMaterialShell 2.0.0 or newer.
+
 ```sh
 # Clone into your DMS plugins directory
 git clone https://github.com/corcoran/dms-interval-command ~/.config/DankMaterialShell/plugins/intervalCommand

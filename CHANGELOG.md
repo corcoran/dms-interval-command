@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.0
+
+- This version needs DankMaterialShell 2.0.0 or newer. If you use an older version, stay on 0.10.1.
+- The plugin uses the new DMS `D*` widgets, so DMS no longer logs deprecation warnings for it.
+
 ## 0.10.1
 
 - The delete button in the widget list can now be reached with Tab and activated with Space or Enter.
