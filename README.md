@@ -1,12 +1,12 @@
 # Interval Command
 
-A [DankMaterialShell](https://danklinux.com) bar widget that runs commands at configurable intervals and displays their output.
+A [Dux Modular Shell](https://duxlabs.dev) (DMS) bar widget that runs commands at configurable intervals and displays their output.
 
 Run any shell command and show the result in your bar with a [Material Design icon](https://fonts.google.com/icons). Add as many widgets as you want — each one has its own command, icon, interval, and popout settings.
 
 ## Install
 
-Interval Command needs DankMaterialShell 2.0.0 or newer.
+Interval Command needs DMS 2.0.0 or newer.
 
 ```sh
 # Clone into your DMS plugins directory
