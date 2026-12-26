@@ -102,10 +102,12 @@ PluginComponent {
         running: false
     }
 
-    // Process to run the click command and capture full output for popout
+    // Process to run the click command and capture full output for popout.
+    // The braces send the output of every part of "a; b" to sed. The newline
+    // before "}" keeps a trailing comment or ";" from breaking the group.
     Process {
         id: popoutProcess
-        command: ["sh", "-c", root.clickCommand + " | sed 's/\\x1b\\[[0-9;?]*[a-zA-Z]//g; s/\\x1b\\][^\\x07]*\\x07//g'; echo"]
+        command: ["sh", "-c", "{ " + root.clickCommand + "\n} | sed 's/\\x1b\\[[0-9;?]*[a-zA-Z]//g; s/\\x1b\\][^\\x07]*\\x07//g'; echo"]
         running: false
 
         stdout: SplitParser {

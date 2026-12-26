@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.2
+
+- The popout removes color codes from the output of every part of a click command, for example `a; b` or `a && b`.
+- The popout shows the output of a click command that ends with `;`.
+
 ## 0.11.1
 
 - The README and the settings hint use the DMS 2.x plugin folder, `~/.config/dms/plugins/`.
