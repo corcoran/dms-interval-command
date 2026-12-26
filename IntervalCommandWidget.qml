@@ -13,16 +13,19 @@ PluginComponent {
     property var variantId: null
     property var variantData: null
 
-    // Config resolution: variant → base → hardcoded default
-    // Uses ?? (nullish coalescing) not || to correctly handle falsy values (0, false, "")
-    property string command: (variantData?.command ?? pluginData.command ?? "").replace(/[\r\n]+/g, " ").trim()
-    property string iconName: variantData?.icon ?? pluginData.icon ?? "info"
-    property int refreshInterval: ((variantData?.refreshInterval ?? pluginData.refreshInterval ?? 10)) * 1000
-    property string clickCommand: (variantData?.clickCommand ?? pluginData.clickCommand ?? "").replace(/[\r\n]+/g, " ").trim()
-    property bool popoutEnabled: variantData?.popoutEnabled ?? pluginData.popoutEnabled ?? false
-    property int popoutRefreshInterval: ((variantData?.popoutRefreshInterval ?? pluginData.popoutRefreshInterval ?? 5)) * 1000
-    property bool useAccentColor: variantData?.useAccentColor ?? pluginData.useAccentColor ?? false
-    property bool useTabularNumbers: variantData?.tabularNumbers ?? pluginData.tabularNumbers ?? true
+    // A variant reads only its own values. pluginData can hold values from the
+    // single-widget format, and the settings page does not show them.
+    readonly property var widgetConfig: (variantId ? variantData : pluginData) ?? ({})
+
+    // Use ?? and not ||, because 0, false and "" are valid values
+    property string command: (widgetConfig.command ?? "").replace(/[\r\n]+/g, " ").trim()
+    property string iconName: widgetConfig.icon ?? "info"
+    property int refreshInterval: ((widgetConfig.refreshInterval ?? 10)) * 1000
+    property string clickCommand: (widgetConfig.clickCommand ?? "").replace(/[\r\n]+/g, " ").trim()
+    property bool popoutEnabled: widgetConfig.popoutEnabled ?? false
+    property int popoutRefreshInterval: ((widgetConfig.popoutRefreshInterval ?? 5)) * 1000
+    property bool useAccentColor: widgetConfig.useAccentColor ?? false
+    property bool useTabularNumbers: widgetConfig.tabularNumbers ?? true
 
     // State
     property string outputText: command === "" ? "No command set" : "..."
@@ -199,8 +202,8 @@ PluginComponent {
         }
     }
 
-    popoutWidth: variantData?.popoutWidth ?? pluginData.popoutWidth ?? 600
-    popoutHeight: variantData?.popoutHeight ?? pluginData.popoutHeight ?? 450
+    popoutWidth: widgetConfig.popoutWidth ?? 600
+    popoutHeight: widgetConfig.popoutHeight ?? 450
 
     popoutContent: Component {
         PopoutComponent {

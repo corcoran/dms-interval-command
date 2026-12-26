@@ -52,6 +52,11 @@ PluginSettings {
             }
         }
 
+        if (!migrationDone && variants.length > 0) {
+            migrationDone = true;
+            clearBaseCommands();
+        }
+
         // Clamp selection to valid range
         if (selectedIndex >= variants.length) {
             selectedIndex = Math.max(0, variants.length - 1);
@@ -109,7 +114,17 @@ PluginSettings {
             SettingsData.updateBarConfigs();
         }
 
+        clearBaseCommands();
         selectedIndex = 0;
+    }
+
+    // A base command that stays in the settings starts the migration again
+    // when the user deletes the last widget.
+    function clearBaseCommands() {
+        for (const key of ["command", "clickCommand"]) {
+            if (loadValue(key, ""))
+                saveValue(key, "");
+        }
     }
 
     // Save a single field for a specific variant (or selected if no id given)
